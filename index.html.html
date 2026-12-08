@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AuRa Team — CS2</title>
+<meta name="claude:search" content="Сайт любительской CS2-команды AuRa Team: набор игроков, текущий ростер из пяти слотов, цель пройти путь от Премьера до FACEIT и турниров, правила команды и ссылка на Telegram капитана. Монохромный киберспортивный дизайн с крупной типографикой и драконом на эмблеме, в стиле сайтов профессиональных организаций вроде Team Spirit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --panel:#141416; --line:#2a2a2e; --text:#f4f4f5; --muted:#9a9aa3; --accent:#8b5cff;
+  --head:Oswald,"Arial Narrow",Impact,sans-serif;
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f4f4f5;--panel:#ffffff;--line:#d4d4d8;--text:#0a0a0b;--muted:#5b5b64;--accent:#6d3df0;color-scheme:light}
+}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 22px var(--head);letter-spacing:.06em;text-transform:uppercase}
+.links{display:flex;align-items:center;gap:26px}
+.links a{text-decoration:none;font:500 15px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--text)}
+.btn{display:inline-block;padding:13px 26px;background:var(--text);color:var(--bg)!important;font:700 15px var(--head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--text);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--text)!important}
+.btn.ghost{background:transparent;color:var(--text)!important}
+.btn.ghost:hover{background:var(--text);color:var(--bg)!important}
+@media (max-width:720px){.links a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:64px 0 72px}
+
+.kicker{display:flex;align-items:center;gap:10px;font:500 14px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{margin:18px 0 0;font:700 clamp(96px,24vw,320px)/.82 var(--head);letter-spacing:-.02em;text-transform:uppercase}
+h1 .out{display:block;color:transparent;-webkit-text-stroke:2px var(--text)}
+.tag{max-width:28em;margin:28px 0 0;color:var(--muted);font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* Ticker */
+.ticker{background:var(--text);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0}
+.ticker div{display:inline-block;animation:slide 28s linear infinite;font:700 24px var(--head);letter-spacing:.14em;text-transform:uppercase}
+.ticker span{margin:0 22px;opacity:.45}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:88px 0 0}
+.eyebrow{font:500 14px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h2{margin:0 0 36px;font:700 clamp(40px,7vw,84px)/.95 var(--head);text-transform:uppercase;letter-spacing:-.01em}
+
+/* Path */
+.path{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.step{padding:28px 28px 34px 0;border-right:1px solid var(--line);padding-left:28px}
+.step:first-child{padding-left:0}
+.step:last-child{border-right:0}
+.step b{display:block;font:700 56px/1 var(--head);color:var(--muted)}
+.step h3{margin:14px 0 6px;font:700 30px/1.1 var(--head);text-transform:uppercase}
+.step p{margin:0;color:var(--muted)}
+@media (max-width:760px){.path{grid-template-columns:1fr}.step,.step:first-child{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* Roster */
+.roster{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:center;padding:24px 20px;border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.row:hover{background:var(--text);color:var(--bg)}
+.row:hover .role{color:inherit;opacity:.7}
+.num{font:500 22px var(--head);color:var(--muted)}
+.row:hover .num{color:inherit}
+.nick{font:700 clamp(32px,6.5vw,72px)/1 var(--head);text-transform:uppercase;letter-spacing:-.005em}
+.nick a{text-decoration:none}
+.nick a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.role{display:block;margin-top:6px;font:400 15px Onest,sans-serif;color:var(--muted);text-transform:none;letter-spacing:0}
+.rank{font:700 22px var(--head);letter-spacing:.06em;text-align:right;white-space:nowrap}
+.rank small{display:block;font:400 13px Onest,sans-serif;opacity:.6;letter-spacing:0}
+.row.free .nick{color:transparent;-webkit-text-stroke:1.5px var(--muted)}
+.row.free:hover .nick{-webkit-text-stroke-color:var(--bg)}
+.apply{font:700 15px var(--head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px;white-space:nowrap}
+@media (max-width:640px){.row{grid-template-columns:40px 1fr;padding:20px 8px}.row .rank,.row .apply{grid-column:2;text-align:left;justify-self:start}}
+
+/* Rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.rules li{padding:28px 28px 34px;border-right:1px solid var(--line)}
+.rules li:first-child{padding-left:0}
+.rules li:last-child{border-right:0}
+.rules b{display:block;font:700 56px/1 var(--head);color:var(--accent)}
+.rules h3{margin:14px 0 8px;font:700 28px/1.1 var(--head);text-transform:uppercase}
+.rules p{margin:0;color:var(--muted)}
+@media (max-width:760px){.rules{grid-template-columns:1fr}.rules li,.rules li:first-child{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* Footer */
+.cta{padding:96px 0;text-align:left}
+.cta h2{font-size:clamp(48px,10vw,140px);margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (prefers-reduced-motion:reduce){.ticker div,.dot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">AuRa Team</a>
+    <div class="links">
+      <a href="#path">Путь</a>
+      <a href="#roster">Ростер</a>
+      <a href="#rules">Правила</a>
+      <a class="btn" href="https://t.me/anareii" target="_blank" rel="noopener noreferrer">Вступить</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span class="dot"></span>CS2 · Набор открыт · Екатеринбург, МСК +2</div>
+      <h1>Aura<span class="out">Team</span></h1>
+      <p class="tag">Собираем пятёрку по Counter-Strike 2 и идём вверх: от Премьера до FACEIT и любительских турниров.</p>
+      <div class="actions">
+        <a class="btn" href="#roster">Свободные слоты</a>
+        <a class="btn ghost" href="https://t.me/anareii" target="_blank" rel="noopener noreferrer">Написать капитану</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div>Премьер<span>→</span>FACEIT<span>→</span>Турниры<span>→</span>Премьер<span>→</span>FACEIT<span>→</span>Турниры<span>→</span>Премьер<span>→</span>FACEIT<span>→</span>Турниры<span>→</span>Премьер<span>→</span>FACEIT<span>→</span>Турниры<span>→</span></div>
+</div>
+
+<main>
+  <section id="path">
+    <div class="wrap">
+      <p class="eyebrow">Цель</p>
+      <h2>Наш путь</h2>
+      <div class="path">
+        <div class="step"><b>01</b><h3>Премьер</h3><p>Сыгрываем полную пятёрку на уровне 14k–19k+.</p></div>
+        <div class="step"><b>02</b><h3>FACEIT</h3><p>Переходим на платформу и растём в рейтинге.</p></div>
+        <div class="step"><b>03</b><h3>Турниры</h3><p>Выходим на любительские турниры.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roster">
+    <div class="wrap">
+      <p class="eyebrow">Состав · 3 из 5</p>
+      <h2>Ростер</h2>
+      <div class="roster">
+        <div class="row">
+          <div class="num">01</div>
+          <div class="nick"><a href="https://steamcommunity.com/profiles/76561199549233909/" target="_blank" rel="noopener noreferrer">isanse</a><span class="role">Капитан · основной AWP · второй энтри</span></div>
+          <div class="rank">14k<small>Premier</small></div>
+        </div>
+        <div class="row">
+          <div class="num">02</div>
+          <div class="nick"><a href="https://steamcommunity.com/profiles/76561198611996508/" target="_blank" rel="noopener noreferrer">Grayson</a><span class="role">Основной рифлер · энтри · мид</span></div>
+          <div class="rank">19k<small>peak</small></div>
+        </div>
+        <div class="row">
+          <div class="num">03</div>
+          <div class="nick"><a href="https://steamcommunity.com/profiles/76561199354467451/" target="_blank" rel="noopener noreferrer">liskeght</a><span class="role">Опорник плентов</span></div>
+          <div class="rank">12k<small>peak</small></div>
+        </div>
+        <div class="row free">
+          <div class="num">04</div>
+          <div class="nick">Свободно<span class="role">Саппорт · раскидки</span></div>
+          <a class="apply" href="https://t.me/anareii" target="_blank" rel="noopener noreferrer">Подать заявку →</a>
+        </div>
+        <div class="row free">
+          <div class="num">05</div>
+          <div class="nick">Свободно<span class="role">Люркер · клатчер</span></div>
+          <a class="apply" href="https://t.me/anareii" target="_blank" rel="noopener noreferrer">Подать заявку →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <p class="eyebrow">Дисциплина</p>
+      <h2>Правила команды</h2>
+      <ol class="rules">
+        <li><b>01</b><h3>Инфа по делу</h3><p>Умер → сказал «где, сколько человек, сколько ХП» → замолчал.</p></li>
+        <li><b>02</b><h3>Без тильта</h3><p>Никаких криков во время матча. Все споры и разборы ошибок только после игры.</p></li>
+        <li><b>03</b><h3>Дисциплина</h3><p>Предупреждаем в ТГ заранее, если опаздываем или не сможем зайти.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Подходишь<br>под роль?</h2>
+      <a class="btn" href="https://t.me/anareii" target="_blank" rel="noopener noreferrer">Написать @anareii</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© AuRa Team · Counter-Strike 2</span><span>Часовой пояс: +2 к МСК (Урал / ЕКБ)</span></div>
+</footer>
+
+</body>
+</html>
